@@ -12,7 +12,7 @@ let interpreter (codigo : string) : string =
     let t = type_of [] ast in
     let v = eval    [] ast []  in
     (match v with
-     | (v1, mem) -> (string_of_value v1) ^ " : "  ^ (string_of_type t))
+     | (v1, mem) -> "Value:\n" ^ (string_of_value v1) ^ " : "  ^ (string_of_type t) ^ "\nMemory:\n" ^ (string_of_memory mem))
   with
   | Erro_Lexico pos -> "Erro léxico na posição " ^ string_of_int pos
   | Failure msg -> "Erro sintático - " ^ msg
