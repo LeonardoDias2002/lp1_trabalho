@@ -36,6 +36,16 @@ type ast =
   | Whi of ast * ast 
   | Loc of int
 
+  (* =====  Valores, Ambiente de Execução e Memória =====  *) 
+type value = 
+  | VNum of int
+  | VBool of bool 
+  | VUnit
+  | VLoc of int
+and runEnv = 
+  (string * value) list 
+      
+type memory = (int * value) list
 
 (* ===== Funções auxiliares de inserção e busca em listas =====  *) 
 let insert k v lst = (k, v) :: lst
@@ -45,6 +55,26 @@ let rec lookup k lst =
   | [] -> None  
   | (k', v) :: t -> if k = k' then Some v else lookup k t 
 
+
+(* ==== Funções auxiliares para imprimir resultados =====  *)
+let string_of_value (v: value) : string =
+  match v with
+  | VNum n  -> string_of_int n
+  | VBool b -> string_of_bool b
+  | VUnit -> "unit"
+  | VLoc l -> "address " ^ string_of_int l
+
+let rec string_of_type (t : tp) : string =
+  match t with
+  | TInt  -> "int"
+  | TBool -> "bool"
+  | TUnit -> "unit"
+  | TRef x -> "ref " ^ string_of_type x
+
+let rec string_of_memory (mem : memory) : string =
+  match mem with
+  | [] -> ""
+  | (loc, v) :: t -> "(Loc " ^ string_of_int loc ^ ": " ^ string_of_value v ^ ")\n" ^ string_of_memory t
 
 (* ===== Datatype para Tokens =====  *) 
 type token =

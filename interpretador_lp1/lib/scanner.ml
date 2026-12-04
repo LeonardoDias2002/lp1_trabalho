@@ -43,7 +43,7 @@ let rec scan_nro input pos =
   else pos
 
 
-(* Reconhece o proximo token, ignorando espacos e comentarios. *)
+(* Reconhece o proximo token, ignorando espacos *)
 let rec next_token input pos =
   let n = String.length input in
   if pos >= n then (EOF, pos)

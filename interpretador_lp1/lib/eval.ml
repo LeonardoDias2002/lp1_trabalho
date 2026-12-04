@@ -1,16 +1,5 @@
 open Datatypes
 
-(* =====  Valores, Ambiente de Execução e Memória =====  *) 
-type value = 
-  | VNum of int
-  | VBool of bool 
-  | VUnit
-  | VLoc of int
-and runEnv = 
-  (string * value) list 
-      
-type memory = (int * value) list
-
 exception RunTimeError of string (* erro de execução a ser reportado para o usuário do interpretador *)  
     
 (* ===== Funções auxiliares de manipulação de memória =====  *) 
@@ -54,12 +43,12 @@ let rec eval (r: runEnv) (e:ast) (m:memory): value * memory  =
       (match v1 with
        | VBool true -> eval r e2 m1
        | VBool false -> eval r e3 m1
-       | _ -> raise (RunTimeError "Condicao do if nao e booleana"))
+       | _ -> raise (RunTimeError "Condicao do if não é booleana"))
                                                                                                         
   | Not(e1)  -> let (v1, m1) = eval r e1 m in
       (match (v1) with
        | (VBool b1) -> (VBool(not b1), m1) 
-       | _ -> raise (RunTimeError "Tentativa de executar not com operando invalido"))
+       | _ -> raise (RunTimeError "Tentativa de executar not com operando inválido"))
           
   | Id x ->
       (match lookup x r with
@@ -89,7 +78,7 @@ let rec eval (r: runEnv) (e:ast) (m:memory): value * memory  =
       (match lookup x r with
        | Some (VLoc l) -> let m2 = updateMem l v1 m1 in
            (VUnit, m2) 
-       | Some _ -> raise (RunTimeError ("Tentativa de atribuicao em variavel que nao e referencia: " ^ x))
+       | Some _ -> raise (RunTimeError ("Tentativa de atribuicao em variavel que nao é referência: " ^ x))
        | None -> raise (RunTimeError ("Variavel nao declarada: " ^ x)))
 
   | Seq(e1, e2) -> let (v1, m1) = eval r e1 m in

@@ -35,7 +35,6 @@ let rec parse_T (tokens : token list) : tp * token list =
   | TREF :: rest -> let (t, rest1) = parse_T rest in (TRef t, rest1)
   | _ -> failwith "erro na sintaxe do tipo"
 
-
 (* E -> Ec El *)
 let rec parse_E (tokens : token list) : ast * token list  =
   let (e1, rest) = parse_Ec tokens in
@@ -50,8 +49,6 @@ and parse_El (lhs : ast) (tokens: token list) :  ast * token list =
   |  tok :: _  when is_follow_El tok ->
       (lhs, tokens)
   | _ -> failwith "erro na sequencia El de expressões"
-
-
 
    (* Ec -> if E then E else "{" E "}"
           | let id ":" T "=" E in "{" E "}"
@@ -105,7 +102,6 @@ and parse_Easg (tokens : token list) : ast * token list =
   let (e1, rest) = parse_Eor tokens in
   parse_Easgl e1 rest
 
-
 (* Easgl -> ":=" Easg | ε  (Associativo à direita) *)
 and parse_Easgl (lhs : ast) (tokens: token list) :  ast * token list =
   match tokens with
@@ -119,12 +115,10 @@ and parse_Easgl (lhs : ast) (tokens: token list) :  ast * token list =
       (lhs, tokens)
   | _ -> failwith "erro na atribuição Easgl"
 
-
 (* Eor -> Eand Eorl *)
 and parse_Eor (tokens : token list) : ast * token list =
   let (e1, rest) = parse_Eand tokens in
   parse_Eorl e1 rest
-
 
 (* Eorl -> "||" Eand Eorl | ε (Associativo à esquerda, resolvido via passagem de lhs) *)
 and parse_Eorl (lhs : ast) (tokens: token list) : ast * token list =
@@ -137,12 +131,10 @@ and parse_Eorl (lhs : ast) (tokens: token list) : ast * token list =
       (lhs, tokens)
   | _ -> failwith "erro na expressão OR (Eorl)"
 
-
 (* Eand -> Ecmp Eandl *)
 and parse_Eand (tokens : token list) : ast * token list =
   let (e1, rest) = parse_Ecmp tokens in
   parse_Eandl e1 rest
-
 
 (* Eandl -> "&&" Ecmp Eandl | ε *)
 and parse_Eandl (lhs : ast) (tokens: token list) : ast * token list =
@@ -155,13 +147,10 @@ and parse_Eandl (lhs : ast) (tokens: token list) : ast * token list =
       (lhs, tokens)
   | _ -> failwith "erro na expressão AND (Eandl)"
 
-
-
 (* Ecmp -> Eadd Ecmpl *)
 and parse_Ecmp (tokens : token list) : ast * token list =
   let (e1, rest) = parse_Eadd tokens in
   parse_Ecmpl e1 rest
-
 
 (* Ecmpl -> "=" Eadd Ecmpl | "<" Eadd Ecmpl | "<=" Eadd Ecmpl
           | ">" Eadd Ecmpl | ">=" Eadd Ecmpl | ε *)
@@ -191,13 +180,10 @@ and parse_Ecmpl (lhs : ast) (tokens: token list) : ast * token list =
       (lhs, tokens)
   | _ -> failwith "erro na expressão relacional (Ecmpl)"
 
-
-
 (* Eadd -> Emul Eaddl *)
 and parse_Eadd (tokens : token list) : ast * token list =
   let (e1, rest) = parse_Emul tokens in
   parse_Eaddl e1 rest
-
 
 (* Eaddl -> "+" Emul Eaddl | "-" Emul Eaddl | ε *)
 and parse_Eaddl (lhs : ast) (tokens:token list) : ast * token list =
@@ -213,7 +199,6 @@ and parse_Eaddl (lhs : ast) (tokens:token list) : ast * token list =
   | tok :: _ when is_follow_Eaddl tok ->
       (lhs, tokens)
   | _ -> failwith "erro na expressão de adição/subtração (Eaddl)"
-
 
 (* Emul -> Eun Emull *)
 and parse_Emul (tokens : token list) : ast * token list =
@@ -262,8 +247,6 @@ and parse_Eatm (tokens : token list) : ast * token list =
        | RPAR :: rest2 -> (e1, rest2)
        | _ -> failwith "erro de sintaxe - falta )")
   | _ -> failwith "erro de sintaxe - valor atomico não reconhecido"
-
-
 
 
 (* ===== Função principal de parsing =====  *)

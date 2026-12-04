@@ -28,8 +28,7 @@ let rec type_of (g:tyenv) (e:ast) : tp =
        | And | Or  ->
            if t1 = TBool && t2 = TBool then TBool
            else raise (TypeError "Operadores lógicos requerem operandos booleanos"))
-
-                            
+            
   | Not(e1) -> if type_of g e1 <> TBool then raise (TypeError "Not deve receber um booleano")
       else
         TBool
@@ -57,13 +56,11 @@ let rec type_of (g:tyenv) (e:ast) : tp =
        | TRef(t) -> t
        |_ -> raise (TypeError "Tentativa de acessar referência de valor não ponteiro"))
     
-        
   | New(e1) -> 
       let t1 = type_of g e1 in
       TRef t1
 
   | Unit -> TUnit
-
                   
   | Asg(x, e1) -> let t1 = type_of g (Id x) in
       let t2 = type_of g e1 in
